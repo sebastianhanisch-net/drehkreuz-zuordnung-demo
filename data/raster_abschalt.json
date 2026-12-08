@@ -1,0 +1,64 @@
+{
+ "kopf": {
+  "T_kurz": 1500,
+  "abschnitt": "abschalt",
+  "hypothesen_sha256": "66a2172bf84f7e967471133b76a3432c7ca982b59bb33e4a91538e9d4e187bce",
+  "raster_seed": 12250,
+  "seeds": [
+   12200,
+   12201,
+   2
+  ],
+  "warm_kurz": 300
+ },
+ "zaehlung": {
+  "lage_id|lauf": [
+   48,
+   0
+  ],
+  "lage_id|strom": [
+   48,
+   0
+  ],
+  "lage_id|zuordnung": [
+   24,
+   0
+  ],
+  "lr_gleiche_raeumzeit|lauf": [
+   48,
+   0
+  ],
+  "lr_gleiche_raeumzeit|strom": [
+   48,
+   0
+  ],
+  "lr_gleiche_raeumzeit|zuordnung": [
+   24,
+   0
+  ],
+  "zaehlgrenze3|lauf": [
+   48,
+   0
+  ],
+  "zaehlgrenze3|strom": [
+   48,
+   0
+  ],
+  "zaehlgrenze3|zuordnung": [
+   24,
+   0
+  ],
+  "zaehlgrenze_inf|lauf": [
+   48,
+   0
+  ],
+  "zaehlgrenze_inf|strom": [
+   48,
+   0
+  ],
+  "zaehlgrenze_inf|zuordnung": [
+   24,
+   0
+  ]
+ }
+}

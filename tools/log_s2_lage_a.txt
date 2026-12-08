@@ -1,0 +1,4 @@
+nachprobe_lastrang           geschrieben: data/lage_nachprobe_lastrang.json (Rechenzeit 279 s)
+nachprobe_nummer             geschrieben: data/lage_nachprobe_nummer.json (Rechenzeit 310 s)
+ring_R_haupt                 geschrieben: data/lage_ring_R_haupt.json (Rechenzeit 168 s)
+FERTIG_A

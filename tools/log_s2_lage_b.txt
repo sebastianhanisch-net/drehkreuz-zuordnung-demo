@@ -1,0 +1,4 @@
+ring_N_haupt                 geschrieben: data/lage_ring_N_haupt.json (Rechenzeit 127 s)
+ring_R_best                  geschrieben: data/lage_ring_R_best.json (Rechenzeit 175 s)
+ring_N_best                  geschrieben: data/lage_ring_N_best.json (Rechenzeit 152 s)
+FERTIG_B

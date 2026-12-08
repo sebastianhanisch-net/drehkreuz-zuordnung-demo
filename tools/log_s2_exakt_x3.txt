@@ -1,0 +1,1 @@
+x3                           geschrieben: data/exakt_x3.json (Rechenzeit 110 s)

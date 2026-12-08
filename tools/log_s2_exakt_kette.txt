@@ -1,0 +1,1 @@
+kette                        geschrieben: data/exakt_kette.json (Rechenzeit 35 s)

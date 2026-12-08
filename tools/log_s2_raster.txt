@@ -1,0 +1,7 @@
+zaehlgrenze_haupt            geschrieben: data/raster_zaehlgrenze_haupt.json (Rechenzeit 45 s)
+zaehlgrenze_best             geschrieben: data/raster_zaehlgrenze_best.json (Rechenzeit 46 s)
+regeln_haupt                 geschrieben: data/raster_regeln_haupt.json (Rechenzeit 52 s)
+regeln_best                  geschrieben: data/raster_regeln_best.json (Rechenzeit 56 s)
+gemischt_haupt               geschrieben: data/raster_gemischt_haupt.json (Rechenzeit 52 s)
+gemischt_best                geschrieben: data/raster_gemischt_best.json (Rechenzeit 54 s)
+abschalt                     geschrieben: data/raster_abschalt.json (Rechenzeit 3 s)

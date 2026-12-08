@@ -1,0 +1,10 @@
+L1/L3 Lage der Last (Bau): Zufalls-Seeds 12200 bis 12207 (8), Raster A, 9 Lagen, ρ_nom 1,2
+
+Strom am Lastrang:
+  L1: größte Abweichung des Durchsatzes über 9 Lagen <= 2 % in 12 von 12 (s >= 0,6; Schwelle >= 10); größte 0.18 %, Median 0.10 %: erfüllt
+  L3: s = 0: Spanne <= 2 % in 4 von 4 (Schwelle 4); größte 0.82 %: erfüllt
+Strom am Rutschennummer:
+  L1: größte Abweichung des Durchsatzes über 9 Lagen <= 2 % in 6 von 12 (s >= 0,6; Schwelle >= 10); größte 5.85 %, Median 1.10 %: verfehlt
+  L3: s = 0: Spanne <= 2 % in 4 von 4 (Schwelle 4); größte 1.15 %: erfüllt
+
+Läufe: 3456; Rechenzeit 210 s

@@ -1,0 +1,29 @@
+BAU_HYPOTHESEN.md SHA-256 geprüft: 66a2172bf84f7e967471133b76a3432c7ca982b59bb33e4a91538e9d4e187bce
+M4 Regeln und Lastmaß (Bau): Zufalls-Seeds 12200 bis 12207 (8), Raster A, ρ_nom 1,2
+
+V1: X / X_vor in [0,85; 1,05] in 59 von 60 Paaren (s >= 0,6) = 98 % (Schwelle >= 80 %); Spanne 0.85 bis 1.01, Median 0.98: erfüllt
+V2: Rangkorrelation >= 0,8 in 16 von 16 Einstellungen mit s >= 0,4 (Schwelle >= 12 von 16; ohne Wert: 0): erfüllt
+V3: X / X_vor < 0,85 in 13 von 40 Paaren (s <= 0,2) = 32 % (Schwelle >= 50 %); Spanne 0.64 bis 1.01, Median 0.91: verfehlt
+Median X / X_vor je s und Regel (G K Z P L):
+  s=0.0 : 0.85  0.85  0.85  0.84  0.85
+  s=0.2 : 0.93  0.97  0.97  0.97  0.93
+  s=0.4 : 0.99  0.97  1.00  0.97  0.93
+  s=0.6 : 0.97  0.97  0.99  0.97  0.98
+  s=0.8 : 0.97  0.98  0.99  0.98  0.97
+  s=1.0 : 0.97  0.99  0.99  0.99  0.97
+
+N3a: K unter G Median 43.0 % (Schwelle 38 bis 48 %), K unter L 48.2 % (mindestens 3 Pp mehr): erfüllt
+N3b: K unter L > K unter G in 12 von 12 (Schwelle >= 11): erfüllt
+N3c: G unter L (Kosten der Zählgrenze) Median 10.3 % (Schwelle 5 bis 15 %): erfüllt
+N3d: Z unter G Median 8.4 % (Schwelle 10 bis 25 %) und Z unter L 18.1 % (18 bis 32 %): verfehlt
+    je s (K unter G | K unter L | G unter L | Z unter G | Z unter L), Median von 4 Einstellungen:
+      s=0.6 : 43.8 | 54.9 | 19.2 | 10.6 | 26.8
+      s=0.8 : 43.8 | 49.6 | 10.3 | 8.8 | 18.1
+      s=1.0 : 41.5 | 44.8 | 5.4 | 5.0 | 10.2
+N4a: s=0.6 gemessen 10.6 % vorhergesagt 10.8 % (Abstand 0.2 Pp)
+N4a: s=0.8 gemessen 8.8 % vorhergesagt 9.1 % (Abstand 0.2 Pp)
+N4a: s=1.0 gemessen 5.0 % vorhergesagt 7.0 % (Abstand 2.0 Pp)
+N4a: größter Abstand 2.0 Pp (Schwelle <= 3 Pp, 3 Vergleiche in dieser Menge): erfüllt
+
+Läufe: 960; Rechenzeit 52 s
+

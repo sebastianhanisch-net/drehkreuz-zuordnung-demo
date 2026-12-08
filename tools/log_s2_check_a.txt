@@ -1,0 +1,3 @@
+nachprobe_lastrang           bitgleich (lage_nachprobe_lastrang.json, Rechenzeit 278 s)
+ring_R_haupt                 bitgleich (lage_ring_R_haupt.json, Rechenzeit 168 s)
+FERTIG_CA

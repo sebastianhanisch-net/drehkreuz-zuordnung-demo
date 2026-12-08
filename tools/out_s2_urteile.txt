@@ -1,0 +1,116 @@
+Urteile nach BAU_HYPOTHESEN.md (Hauptlauf = Zufalls-Seeds 12200 bis 12207, Bestätigung = 12210 bis 12217, Lage 12200 bis 12231, Ringfahrzeit 12200 bis 12223 / 12224 bis 12247)
+
+== zaehlgrenze_haupt
+  Z1       erfüllt  {median_verlust_z3_pct=10.3, je_s_pct={0.0=0, 0.2=0, 0.4=9.636, 0.6=19.2, 0.8=10.32, 1.0=5.44}, reihenfolge_06_08_10_fallend=True, einstellungen=12}
+  Z2       erfüllt  {median_verlust_z4_pct=0, hoechstens_3pct=12, von=12}
+  Z3       erfüllt  {monoton=16, von=16}
+  Z4       erfüllt  {z4_verschieden_von_z3=16, von=24, zinf_verschieden_von_z3=16, s0_alle_gleich_bitgleich=4, s0_von=4}
+  S        erfüllt  {abweichungen=0, konfigurationen=192}
+
+== regeln_haupt
+  V1       erfüllt  {im_band=59, von=60, anteil_pct=98.33, minimum=0.8455, maximum=1.012, median=0.9812}
+  V2       erfüllt  {rang_ge_08=16, von=16, ohne_wert=0}
+  V3       verfehlt {unter_085=13, von=40, anteil_pct=32.5, minimum=0.6361, maximum=1.005, median=0.9143}
+  X_durch_Xvor_je_s_G_K_Z_P_L -        {0.0=[0.8468, 0.8475, 0.8459, 0.8424, 0.8468], 0.2=[0.9275, 0.9727, 0.9664, 0.9732, 0.9275], 0.4=[0.989, 0.9693, 1.003, 0.9699, 0.9257], 0.6=[0.9749, 0.9734, 0.9899, 0.9735, 0.977], 0.8=[0.9689, 0.9794, 0.9881, 0.9799, 0.9693], 1.0=[0.9692, 0.986, 0.9914, 0.9852, 0.9718]}
+  N3a      erfüllt  {k_unter_g_pct=42.97, k_unter_l_pct=48.17}
+  N3b      erfüllt  {k_unter_l_groesser=12, von=12}
+  N3c      erfüllt  {g_unter_l_pct=10.3}
+  N3d      verfehlt {z_unter_g_pct=8.41, z_unter_l_pct=18.1, bereich_g_pct=[10, 25], bereich_l_pct=[18, 32], je_s_k_g_k_l_g_l_z_g_z_l_pct={0.6=[43.84, 54.86, 19.2, 10.64, 26.83], 0.8=[43.84, 49.64, 10.32, 8.832, 18.1], 1.0=[41.46, 44.79, 5.44, 4.99, 10.16]}}
+  N4a      erfüllt  {groesster_abstand_pp=1.985, je_s={0.6={gemessen_pct=10.64, vorhergesagt_pct=10.82, abstand_pp=0.1753}, 0.8={gemessen_pct=8.832, vorhergesagt_pct=9.062, abstand_pp=0.2301}, 1.0={gemessen_pct=4.99, vorhergesagt_pct=6.975, abstand_pp=1.985}}, seeds=8}
+
+== gemischt_haupt
+  R1       erfüllt  {l_unter_lr_pct=33.86, anordnung_a_pct=27.98, anordnung_b_pct=50.87, lz_pct=35.84, zellen=16}
+  R2       erfüllt  {g_unter_lr_pct=40.51, lr_ge_99pct_von_g=24, von=24}
+  R3       erfüllt  {l_b_le_097_l_a=6, von=6, abfall_min_max_pct=[26.25, 53.48]}
+  R4       erfüllt  {lr_a_b_innerhalb_3pct=6, von=6}
+  N2a      erfüllt  {lz_pct=35.84, l_a_pct=27.98, l_b_pct=50.87, lz_a_pct=36.47, lz_b_pct=35.84}
+  N2b      erfüllt  {lz_a_b_innerhalb_10pp=6, l_b_le_097_l_a=6, von=6}
+  A7_lr_auf_unterer_schranke -        {zellen=10, von=24}
+
+== ring_R_haupt
+  N1a      erfüllt  {nachweisbar=0, von=4}
+  N1b      verfehlt {nachweisbar=1, von=6, median_spanne_pct=5.58, hinweis=Schwelle vorab: 5 von 7; Raster A hat hier 6 konstante Einstellungen, absolute Zahl 5 beibehalten}
+  N1c      verfehlt {nachweisbar=3, von=6, median_spanne_pct=0.9707, hinweis=Schwelle vorab: höchstens 2 von 5; Raster A hat hier 6 geometrische Einstellungen, absolute Zahl 2 beibehalten}
+  N1f      erfüllt  {median_anteil_stelle0=0.217, einstellungen=12}
+  zusatz_spanne_s0_median_pct -        {median_pct=1.04, groesste_pct=1.663}
+
+== ring_N_haupt
+  N1a      erfüllt  {nachweisbar=0, von=4}
+  N1d      erfüllt  {spanne_ge_20pct=10, nachweisbar=12, von=12, median_spanne_pct=41.72, kleinste_pct=14.71, groesste_pct=80.91}
+  N1e      erfüllt  {spanne_le_5pct=4, von=4, groesste_pct=1.663}
+  N1f      verfehlt {median_anteil_stelle0=0.7729, einstellungen=12}
+  N1g      erfüllt  {spearman_ge_09=10, von=12, kleinster=0.8}
+
+== zaehlgrenze_best
+  Z1       erfüllt  {median_verlust_z3_pct=9.929, je_s_pct={0.0=0, 0.2=0, 0.4=7.197, 0.6=18.58, 0.8=9.929, 1.0=5.242}, reihenfolge_06_08_10_fallend=True, einstellungen=12}
+  Z2       erfüllt  {median_verlust_z4_pct=0, hoechstens_3pct=12, von=12}
+  Z3       erfüllt  {monoton=16, von=16}
+  Z4       erfüllt  {z4_verschieden_von_z3=16, von=24, zinf_verschieden_von_z3=16, s0_alle_gleich_bitgleich=4, s0_von=4}
+  S        erfüllt  {abweichungen=0, konfigurationen=192}
+
+== regeln_best
+  V1       erfüllt  {im_band=59, von=60, anteil_pct=98.33, minimum=0.8442, maximum=1.033, median=1.001}
+  V2       erfüllt  {rang_ge_08=16, von=16, ohne_wert=0}
+  V3       verfehlt {unter_085=13, von=40, anteil_pct=32.5, minimum=0.6333, maximum=1.037, median=0.9234}
+  X_durch_Xvor_je_s_G_K_Z_P_L -        {0.0=[0.8361, 0.8464, 0.8474, 0.8445, 0.8361], 0.2=[0.9546, 1.028, 0.9764, 1.028, 0.9546], 0.4=[1.026, 1.007, 0.9991, 1.007, 0.9342], 0.6=[1.014, 1, 0.9955, 0.9985, 1.009], 0.8=[0.995, 0.9951, 1.005, 0.9949, 0.9944], 1.0=[1.003, 1.001, 1.002, 1.002, 1.004]}
+  N3a      erfüllt  {k_unter_g_pct=43.25, k_unter_l_pct=48.16}
+  N3b      erfüllt  {k_unter_l_groesser=12, von=12}
+  N3c      erfüllt  {g_unter_l_pct=9.929}
+  N3d      verfehlt {z_unter_g_pct=9.815, z_unter_l_pct=18.8, bereich_g_pct=[10, 25], bereich_l_pct=[18, 32], je_s_k_g_k_l_g_l_z_g_z_l_pct={0.6=[43.89, 54.47, 18.58, 13.1, 29.53], 0.8=[44, 49.58, 9.929, 9.815, 18.8], 1.0=[42.24, 45.23, 5.242, 8.177, 13.31]}}
+  N4a      erfüllt  {groesster_abstand_pp=1.299, je_s={0.6={gemessen_pct=13.1, vorhergesagt_pct=11.8, abstand_pp=1.299}, 0.8={gemessen_pct=9.815, vorhergesagt_pct=10.3, abstand_pp=0.4824}, 1.0={gemessen_pct=8.177, vorhergesagt_pct=8.237, abstand_pp=0.05946}}, seeds=8}
+
+== gemischt_best
+  R1       erfüllt  {l_unter_lr_pct=33.88, anordnung_a_pct=29.82, anordnung_b_pct=49.65, lz_pct=37.3, zellen=16}
+  R2       erfüllt  {g_unter_lr_pct=40.52, lr_ge_99pct_von_g=24, von=24}
+  R3       erfüllt  {l_b_le_097_l_a=6, von=6, abfall_min_max_pct=[20.32, 49.84]}
+  R4       erfüllt  {lr_a_b_innerhalb_3pct=6, von=6}
+  N2a      erfüllt  {lz_pct=37.3, l_a_pct=29.82, l_b_pct=49.65, lz_a_pct=39.12, lz_b_pct=36.38}
+  N2b      erfüllt  {lz_a_b_innerhalb_10pp=4, l_b_le_097_l_a=6, von=6}
+  A7_lr_auf_unterer_schranke -        {zellen=10, von=24}
+
+== ring_R_best
+  N1a      erfüllt  {nachweisbar=0, von=4}
+  N1b      verfehlt {nachweisbar=0, von=6, median_spanne_pct=5.025, hinweis=Schwelle vorab: 5 von 7; Raster A hat hier 6 konstante Einstellungen, absolute Zahl 5 beibehalten}
+  N1c      verfehlt {nachweisbar=3, von=6, median_spanne_pct=0.8938, hinweis=Schwelle vorab: höchstens 2 von 5; Raster A hat hier 6 geometrische Einstellungen, absolute Zahl 2 beibehalten}
+  N1f      erfüllt  {median_anteil_stelle0=0.2163, einstellungen=12}
+  zusatz_spanne_s0_median_pct -        {median_pct=1.028, groesste_pct=1.644}
+
+== ring_N_best
+  N1a      erfüllt  {nachweisbar=0, von=4}
+  N1d      erfüllt  {spanne_ge_20pct=10, nachweisbar=12, von=12, median_spanne_pct=42.27, kleinste_pct=14.92, groesste_pct=84.21}
+  N1e      erfüllt  {spanne_le_5pct=4, von=4, groesste_pct=1.644}
+  N1f      verfehlt {median_anteil_stelle0=0.7809, einstellungen=12}
+  N1g      erfüllt  {spearman_ge_09=10, von=12, kleinster=0.8833}
+
+== lage
+  lastrang_alle32
+    L1       erfüllt  {abweichung_le_2pct=12, von=12, groesste_pct=0.1187, median_pct=0.04099, median_geo_pct=0.04464, groesste_det_pct=0.09132}
+    L3       erfüllt  {spanne_le_2pct=4, von=4, groesste_pct=0.4708}
+  lastrang_haupt8
+    L1       erfüllt  {abweichung_le_2pct=12, von=12, groesste_pct=0.177, median_pct=0.09732, median_geo_pct=0.09904, groesste_det_pct=0.177}
+    L3       erfüllt  {spanne_le_2pct=4, von=4, groesste_pct=0.8182}
+  lastrang_best8
+    L1       erfüllt  {abweichung_le_2pct=12, von=12, groesste_pct=0.5308, median_pct=0.1095, median_geo_pct=0.1055, groesste_det_pct=0.5308}
+    L3       erfüllt  {spanne_le_2pct=4, von=4, groesste_pct=1.448}
+  nummer_alle32
+    L1       erfüllt  {abweichung_le_2pct=11, von=12, groesste_pct=2.282, median_pct=0.3903, median_geo_pct=1.127, groesste_det_pct=0.09132}
+    L3       erfüllt  {spanne_le_2pct=4, von=4, groesste_pct=0.6389}
+  nummer_haupt8
+    L1       verfehlt {abweichung_le_2pct=6, von=12, groesste_pct=5.851, median_pct=1.098, median_geo_pct=3.466, groesste_det_pct=0.177}
+    L3       erfüllt  {spanne_le_2pct=4, von=4, groesste_pct=1.145}
+  nummer_best8
+    L1       verfehlt {abweichung_le_2pct=9, von=12, groesste_pct=2.413, median_pct=0.7388, median_geo_pct=2.083, groesste_det_pct=0.5308}
+    L3       erfüllt  {spanne_le_2pct=4, von=4, groesste_pct=1.448}
+
+== streuung
+  N4b      erfüllt  {breite_pp={0.6=10.47, 0.8=10.54, 1.0=10.26}, mittel_50={0.6=10.57, 0.8=9.074, 1.0=7.3}, einzel_q05_q95_50={0.6=[1.857, 26.87], 0.8=[1.389, 25.59], 1.0=[0.9285, 22.68]}}
+
+== exakt
+  X1       erfüllt  {spannweite_rel=4.543e-16, zustaende_max=14116, x_mittel=0.4887}
+  X1_benachbart_zusatz -        {spannweite_rel=7.951e-16, mittel=0.4887, unterschied_pct=2.272e-14}
+  X2       erfüllt  {werte={q1_G_0.5_0.5=0.4844, q1_K_0.7_0.3=0.4393, q2_G_0.5_0.5=0.5611, q2_K_0.7_0.3=0.4717}, l4_verschiedene_brueche=1, l4_faelle=6, l3_symmetrisch=True}
+  X3       erfüllt  {fall1={exakt=0.4844, sim=0.4843, abstand_pct=-0.01172, z=-0.5137, n=400}, fall2={exakt=0.4717, sim=0.4718, abstand_pct=0.02434, z=0.7399, n=400}}
+
+== abschalt
+  K1       erfüllt  {abweichungen=0, vergleiche=480, je_baustein_art={lage_id|lauf=[48, 0], lage_id|strom=[48, 0], lage_id|zuordnung=[24, 0], lr_gleiche_raeumzeit|lauf=[48, 0], lr_gleiche_raeumzeit|strom=[48, 0], lr_gleiche_raeumzeit|zuordnung=[24, 0], zaehlgrenze3|lauf=[48, 0], zaehlgrenze3|strom=[48, 0], zaehlgrenze3|zuordnung=[24, 0], zaehlgrenze_inf|lauf=[48, 0], zaehlgrenze_inf|strom=[48, 0], zaehlgrenze_inf|zuordnung=[24, 0]}}
+

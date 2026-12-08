@@ -1,0 +1,8 @@
+BAU_HYPOTHESEN.md SHA-256 geprüft: 66a2172bf84f7e967471133b76a3432c7ca982b59bb33e4a91538e9d4e187bce
+X3 Kette gegen Simulation (Bau): je Fall 400 paarweise verschiedene Zufalls-Seeds, 60 000 Ticks (Einschwingzeit 2 000), Band |relativer Abstand| <= 0,3 %
+
+Fall 1 (q = 1, Anteile 0.5 / 0.5, Räumzeit geometrisch Mittel 3, L = 6, Rutschen 2 und 5): exakt 0.484395, Simulation 0.484338 (Standardfehler 0.000111), Abstand -0.012 %, z = -0.51: erfüllt
+Fall 2 (q = 2, Anteile 0.7 / 0.3, Räumzeit geometrisch Mittel 3, L = 6, Rutschen 2 und 5): exakt 0.471729, Simulation 0.471844 (Standardfehler 0.000155), Abstand 0.024 %, z = 0.74: erfüllt
+
+Läufe: 800; Rechenzeit 109 s
+

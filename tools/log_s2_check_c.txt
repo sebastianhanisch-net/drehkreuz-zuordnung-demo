@@ -1,0 +1,3 @@
+nachprobe_nummer             bitgleich (lage_nachprobe_nummer.json, Rechenzeit 269 s)
+urteile.json: bitgleich
+FERTIG_CC
