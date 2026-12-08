@@ -122,7 +122,7 @@ STRUKTUR = {
     "640": "Vergleiche zu G, K, L, P", "4000": "Einschwingzeit", "16000": "Lauflänge", "1,2": "ρ_nom", "2017": "Literaturstand", "2019": "Literaturstand",
     "12200": "Zufalls-Seed", "12207": "Zufalls-Seed", "12210": "Zufalls-Seed", "12217": "Zufalls-Seed", "12223": "Zufalls-Seed", "12224": "Zufalls-Seed", "12231": "Zufalls-Seed", "12247": "Zufalls-Seed",
     "5,4": "Zählgrenze 3 bei s = 1,0", "19,2": "Zählgrenze 3 bei s = 0,6", "43,0": "K unter G", "48,2": "K unter L", "28,0": "L unter Lr (A)", "50,9": "L unter Lr (B)", "0,6": "s", "1,0": "s",
-    "400": "Zufalls-Seeds je Fall der Kette",
+    "400": "Zufalls-Seeds je Fall der Kette", "300": "Ticks des Ausschnitts der Draufsicht (dzo_szene.SZENE_DAUER, geprüft in test_szene)",
 }
 ZAHL = re.compile(r"(?<![\w,./])\d+(?:,\d+)?(?![\w/])")
 

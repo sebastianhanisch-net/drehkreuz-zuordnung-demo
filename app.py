@@ -12,6 +12,7 @@ import dzo_constants as C
 import dzo_daten as D
 import dzo_evaluation as ev
 import dzo_live as L
+import dzo_szene as SZ
 from dzo_evaluation import zahl
 from dzo_layout import dunkles_design, kopf_css
 from dzo_presets import (
@@ -60,6 +61,12 @@ def _kette(q, ant):
 
 
 @st.cache_data(show_spinner=False)
+def _szene(regel, s, q, r, art, seed):
+    """Szene der Draufsicht: ein Lauf bis zum Ende des Ausschnitts (Bruchteil einer Sekunde); die Szene bildet nur sein Protokoll ab."""
+    return SZ.szene_live(regel, s, q, r, art, seed)
+
+
+@st.cache_data(show_spinner=False)
 def _spur():
     return L.handbeispiel_spur()
 
@@ -93,15 +100,15 @@ with st.container(key="kopf"):
 st.markdown(
     """
 Ein **Ringsorter** legt Pakete auf einen umlaufenden Ring; jede **Rutsche** nimmt die Pakete ihrer Ziele ab. Kommen manche Ziele viel häufiger vor als andere (**Zipf-Schiefe s**),
-entscheidet die **Zuordnung der Ziele zu den Rutschen**, wie viel Durchsatz der Ring schafft. Diese Demo zeigt in einem **ausgedachten Modell** (keine Branchendaten, kein digitaler Zwilling),
+entscheidet die **Zuordnung der Ziele zu den Rutschen**, wie viel Durchsatz der Ring schafft. Diese Demo zeigt in einem **ausgedachten Modell** (keine Branchendaten, Parameter selbst gesetzt, nicht an eine reale Anlage angebunden),
 was dabei zählt: die **Last** der heißesten Rutsche, nicht ihre **Lage** am Ring; was die **Zählgrenze** „drei Ziele je Rutsche“ kostet; und wann **gemischte Räumzeiten** die Regel „gleich viel Last“ falsch machen.
 
-Weiter unten: die **Kernfragen** mit gemessenen Verdikten, fünf **Reiter** (E1 bis E5) mit Live-Rechnung, die **Bestätigung auf anderen Zufalls-Seeds**, was **nicht bestätigt** ist,
+Weiter unten: die **Kernfragen** mit gemessenen Verdikten, die **Draufsicht** zweier Zuordnungen zum Abspielen, fünf **Reiter** (E1 bis E5) mit Live-Rechnung, die **Bestätigung auf anderen Zufalls-Seeds**, was **nicht bestätigt** ist,
 und der Expander **📐 Mathematische Formulierung**.
 """
 )
 st.warning(
-    "**Ausgedachtes Modell, keine Branchendaten, kein digitaler Zwilling.** Alle Zahlen sind Ergebnisse dieses Modells bei den genannten Einstellungen (Überlast ρ_nom 1,2, 36 Ziele, 12 Rutschen, "
+    "**Ausgedachtes Modell, keine Branchendaten, Parameter selbst gesetzt, nicht an eine reale Anlage angebunden.** Alle Zahlen sind Ergebnisse dieses Modells bei den genannten Einstellungen (Überlast ρ_nom 1,2, 36 Ziele, 12 Rutschen, "
     "Ring mit 60 Plätzen); sie sagen nichts über reale Anlagen. Quellenstufen: die Literaturhinweise zu Zuordnungsproblemen (Fedtke und Boysen 2017; Boysen u. a. 2019) stützen sich nur auf Katalogseiten, "
     "nichts davon ist am Original gelesen; die LPT-Regel der Maschinenbelegung ist Lehrbuchstoff ohne Quellenangabe."
 )
@@ -122,9 +129,12 @@ with st.sidebar:
                         help="Die Live-Rechnungen nehmen die ersten n Zufalls-Seeds des Hauptlaufs (12200 bis 12207). Mehr Zufalls-Seeds: genauer, aber langsamer.")
     st.header("🧩 Zuordnung (E1, E2, E4)")
     regel = st.selectbox("Zuordnungsregel", options=list(C.REGEL_NAMEN), key="regel_regler", format_func=C.REGEL_NAMEN.get,
-                         help="E1: Last, die auf die neun Lagen gelegt wird. E4: hervorgehobene Regel. Z ist eine Zufallsbelegung (Zufalls-Seed 12200).")
+                         help="E1: Last, die auf die neun Lagen gelegt wird. E4: hervorgehobene Regel. Draufsicht: Regel von Ring A. Z ist eine Zufallsbelegung (Zufalls-Seed 12200).")
     zaehlgrenze = st.select_slider("Zählgrenze (E2)", options=list(C.ZAEHLGRENZEN), key="zaehlgrenze_regler", format_func=C.ZAEHLGRENZE_NAMEN.get,
                                    help="Höchstens so viele Ziele je Rutsche bei Regel G. Bei 36 Zielen und 12 Rutschen erzwingt 3 genau drei Ziele je Rutsche.")
+    st.header("🗺️ Draufsicht")
+    regel_b = st.selectbox("Vergleichsregel (Ring B)", options=list(C.REGEL_NAMEN), key="regel_b_regler", format_func=C.REGEL_NAMEN.get,
+                           help="Die Draufsicht zeigt zwei Ringe mit denselben Ankünften, Zielen und Räumzeitströmen: Ring A mit der Zuordnungsregel oben, Ring B mit dieser Regel. Zipf-Schiefe, Kapazität und Räumzeit gelten für beide.")
     st.header("📍 Lage der Last (E1)")
     regime = st.radio("Betrieb für die Ringfahrzeit", options=list(C.REGIME_NAMEN), key="regime_regler", format_func=C.REGIME_NAMEN.get,
                       help="Regime N: Zufluss so, dass die heißeste Rutsche zu 50 % ausgelastet ist. Regime R: ρ_nom 0,5, bei s ≥ 0,6 ist die heißeste Rutsche dann überlastet.")
@@ -167,6 +177,22 @@ st.caption(
 for titel, art_k, text in D.kernfragen():
     st.markdown("**%s**" % titel)
     getattr(st, art_k)(text)
+
+# ---------------------------------------------------------------- Draufsicht
+st.markdown("## 🗺️ Draufsicht")
+st.caption(
+    "Gezeigt werden zwei Läufe mit den Reglern der Seitenleiste (Zipf-Schiefe s = %s, Kapazität q = %d, Räumzeit %s mit Mittel %d Ticks, Überlast ρ_nom %s) und dem ersten Zufalls-Seed des Hauptlaufs (%d): "
+    "die Ticks %d bis %d, also der Beginn des Messfensters. Ring A hat die Zuordnungsregel %s, Ring B die Vergleichsregel %s; beide Ringe haben dieselben Ankünfte, Ziele und Räumzeitströme (gepaart), "
+    "nur die Zuordnung der Ziele zu den Rutschen ist verschieden. Die Draufsicht rechnet nichts, sie spielt das Protokoll des Laufs ab; Zähler gelten nur für diesen Ausschnitt. "
+    "Die Farbe eines Pakets ist seine Zielrutsche, ein Paket mit rotem Rand ist an einer vollen Rutsche vorbeigefahren (Verpasser); die heißeste Rutsche (größte Last der Zuordnung) hat einen gestrichelten Rahmen, "
+    "und die Liste unter jedem Ring zeigt den Anteil der Pakete je Rutsche. Die Regel G gilt hier mit der Zählgrenze 3." % (
+        zahl(s), q, C.ART_NAMEN[art], r, zahl(C.RHO_NOM), C.LIVE_SEEDS[0], SZ.SZENE_AB, SZ.SZENE_AB + SZ.SZENE_DAUER - 1, regel, regel_b)
+)
+if regel == regel_b:
+    st.info("Beide Ringe haben dieselbe Regel und zeigen deshalb denselben Lauf. Eine andere Vergleichsregel wählen Sie in der Seitenleiste unter „🗺️ Draufsicht“.")
+with st.spinner("Rechne die Läufe für die Draufsicht ..."):
+    szene_a, szene_b = _szene(regel, s, q, r, art, C.LIVE_SEEDS[0]), _szene(regel_b, s, q, r, art, C.LIVE_SEEDS[0])
+st.iframe(SZ.seite([("Ring A, Regel %s" % C.REGEL_NAMEN[regel], szene_a), ("Ring B, Regel %s" % C.REGEL_NAMEN[regel_b], szene_b)], dunkles_design()), height="content")
 
 st.markdown("---")
 

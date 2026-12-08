@@ -3,7 +3,7 @@
 **[→ Demo live ausprobieren](https://sebastianhanisch-drehkreuz-zuordnung-demo.streamlit.app/)**
 
 Fall-Demo für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ (`demos.html`).
-Sie zeigt in einem **ausgedachten Modell** eines Ringsorters (keine Branchendaten, kein digitaler Zwilling), wie die Zuordnung der Ziele zu den Rutschen den Durchsatz bestimmt.
+Sie zeigt in einem **ausgedachten Modell** eines Ringsorters (keine Branchendaten, Parameter selbst gesetzt, nicht an eine reale Anlage angebunden), wie die Zuordnung der Ziele zu den Rutschen den Durchsatz bestimmt.
 Alle Zahlen sind Ergebnisse dieses Modells bei den genannten Einstellungen; sie sagen nichts über reale Anlagen.
 
 ## Kernfrage
@@ -18,11 +18,23 @@ Bei verschieden schnellen Rutschen verliert die lastblinde Regel „gleiche Last
 
 ## Aufbau der App
 
-* **Kopf:** Hinweis „ausgedachtes Modell, keine Branchendaten, kein digitaler Zwilling“, Annahmen (aufgeklappt), die Kernfragen mit gemessenen Verdikten.
+* **Kopf:** Hinweis „ausgedachtes Modell, keine Branchendaten, Parameter selbst gesetzt, nicht an eine reale Anlage angebunden“, Annahmen (aufgeklappt), die Kernfragen mit gemessenen Verdikten.
+* **🗺️ Draufsicht:** zwei Ringe nebeneinander mit zwei Zuordnungsregeln, als Animation, die das Protokoll der beiden Läufe abspielt (Abschnitt „Draufsicht“ unten).
 * **Reiter E1 bis E5**, je mit gespeicherter Messung; E1 bis E4 mit einer Live-Rechnung auf Knopfdruck (Spinner, gecacht, kleinere Fassung der Vorrechnung), E5 rechnet Kette und Tick-Tabelle sofort:
   E1 Last statt Lage (Durchsatz und Ringfahrzeit über neun Lagen), E2 Zählgrenze (3, 4, 6, ∞), E3 gemischte Räumzeiten (Regeln L, Lr, Kl, Lz in zwei Anordnungen), E4 Lastmaß als Vorhersage (u_max und X_vor gegen den Durchsatz), E5 kleiner Fall (exakte Markow-Kette, Handbeispiel als Tick-Tabelle).
 * **Bestätigung auf frischen Zufalls-Seeds:** jede Hypothese auf dem Hauptlauf und auf einer Bestätigung mit anderen Zufalls-Seeds, Urteil gegen vorab festgelegte Schwellen.
 * **Nicht bestätigt**, 📐 **Mathematische Formulierung** (Lastmaß, Vorhersage, untere Schranke), Schnellstart-Presets und Permalink in der Seitenleiste.
+
+## Draufsicht
+
+Die Draufsicht spielt das Protokoll zweier Läufe ab, die sich nur in der Zuordnung der Ziele zu den Rutschen unterscheiden: Ring A hat die Zuordnungsregel der Seitenleiste, Ring B die Vergleichsregel (Standard: K gegen L). Beide Läufe nehmen die übrigen Regler der Seitenleiste (Zipf-Schiefe s, Kapazität q, Räumzeit), die Überlast ρ_nom 1,2 und einen Zufalls-Seed (der erste des Hauptlaufs, 12200) und zeigen 300 Ticks ab dem Beginn des Messfensters (Tick 4000). Ankünfte, Ziele und Räumzeitströme sind in beiden Ringen dieselben (gepaarte Zufallsströme, wie in den Reitern); die Regel G gilt dabei mit der Zählgrenze, die zu 36 Zielen auf 12 Rutschen gehört.
+
+Der Ring dreht sich im Uhrzeigersinn um einen Platz je Tick; die 12 Rutschen liegen außen (ein Kästchen je Platz der Rutsche, dazu der Zustand ihres Räumers), die Eingabestellen und die Warteschlange innen. Pakete sind nach ihrer Zielrutsche eingefärbt (Palette nach Okabe und Ito, ergänzt aus Tol, nicht auf Farbenblindheit geprüft; die Nummer der Zielrutsche steht zusätzlich im Paket, sobald es groß genug ist); ein Paket, das an einer vollen Rutsche vorbeifährt (Verpasser), bekommt einen roten Rand mit der Zahl seiner Verpasser, die Rutsche zeigt kurz ein Kreuz, und eine volle Rutsche hat einen dicken roten Rand mit Schraffur. Die **heißeste Rutsche** (der größte Anteil der Pakete nach Zuordnung und Zipf-Schiefe, bei Gleichstand die kleinste Nummer; bei s = 0 gibt es keine) hat einen gestrichelten Rahmen; unter jedem Ring zeigt eine Liste den Anteil der Pakete je Rutsche und die Ziele je Rutsche. Eine Vergleichstabelle zählt für beide Ringe abgenommene und verladene Pakete, Verpasser, Rutschen-Ticks voll und volle Rutschen im gemeinsamen Takt. Bedienung: Abspielen und Pause, Einzelschritt in beide Richtungen, Neustart, Tempo, Tick-Schieber, Hervorheben einer Rutsche und Tastatur; reduzierte Bewegung wird respektiert, Hell und Dunkel folgen dem Streamlit-Design.
+
+* **Die Draufsicht rechnet nichts**, sie spielt das Protokoll der Läufe ab; Zähler gelten nur für diesen Ausschnitt und sind keine Messung des Durchsatzes (die stehen in den Reitern und in der Bestätigung). Die Szene (`dzo_szene.py`) liest nur die Zeitstempel je Paket und die Zuordnung und leitet daraus ab, was aus ihnen folgt: den Platz auf dem Ring (der Ort eines Pakets im Tick t ist (Platz + t) mod L), die Ticks der Verpasser, den Beginn jeder Räumung, den Füllstand jeder Rutsche am Ende jedes Ticks und den Anteil je Rutsche. Der Kern bleibt unverändert.
+* **Tests:** `tests/test_szene.py` prüft die Szene gegen den Lauf (jedes Paket genau einmal, Reihenfolge der Ereignisse, Ort jedes Pakets zu jedem Tick, Füllstand höchstens q und gleich der Zählung aus den Zeitstempeln, Zähler gleich den Zählern des Laufs, dem Prüfer und der Kennzahl der App, heißeste Rutsche gegen die Zuordnung und gegen die gezogenen Ziele, gleiche Ankünfte, Ziele und Räumzeitströme in beiden Ringen, Hash der Referenzszenen, Randfälle); `tests/test_draufsicht.py` prüft die Seite (selbstgenügend, einbettbar, das Skript mit Node gegen eine unabhängige Zählung, Last- und Vergleichsanzeige, Bedienung und reduzierte Bewegung; ohne Node überspringt sich die Skriptprüfung) und die Einbindung in die App.
+* **Linux:** die Suite lief in einem Docker-Container (Python-Version und Installation wie in der CI) grün, darunter der Hash der Referenzszenen; die Skriptprüfung mit Node wurde dort übersprungen, weil der Container kein Node hat.
+* **Nicht geprüft:** die laufende Animation in einem Browser mit eigener Bildschirmausgabe (das Skript läuft in Node gegen ein nachgebautes `document` und `window`, die Seite wurde im Browser nur angesehen) und die Lesbarkeit der Palette für Farbenblinde (die Nummer im Paket und die Beschriftung der Rutschen stehen zusätzlich da).
 
 ## Modell und Annahmen
 
@@ -136,6 +148,7 @@ Diese Erwartungen aus der Vormessung sind im Bau nicht eingetreten oder liegen o
 * **Schnittstelle zu weiteren Stücken der Linie:** ein Test liest, wenn deren Ordner neben diesem liegt, die dortige Zuordnung (nur lesend) und vergleicht sie mit dieser: G, K, L und P gleich, Z erwartungsgemäß verschieden; ohne den Ordner (etwa in der CI) wird er übersprungen.
 * **Aussagen:** `tests/test_claims.py` prüft jede Zahl dieser README gegen `data/*.json` und die Verdikt-Funktionen; `tests/test_verdicts.py` prüft jede Schwelle an ihrer Grenze; `tests/test_sprache.py` verbotene Wörter.
 * **Presets und Oberfläche:** Presets vollständig und gültig, AppTest-Rauchtest, aktives Preset hervorgehoben, jede Regleränderung hebt die Markierung auf.
+* **Draufsicht:** Szene gegen das Protokoll der Läufe (`tests/test_szene.py`), Seite und Skript (`tests/test_draufsicht.py`, `tests/draufsicht_pruefen.js`), Einbindung in die App.
 * **Orakel:** `tests/test_oracle_drehkreuz_zuordnung.py` (unabhängige Kette, LPT gegen Aufzählung, untere Schranke).
 
 ## Dateistruktur
@@ -144,12 +157,13 @@ Diese Erwartungen aus der Vormessung sind im Bau nicht eingetreten oder liegen o
 |---|---|
 | `.github/workflows/tests.yml` | CI: Push, Pull Request, wöchentlicher Canary |
 | `.streamlit/config.toml` | Streamlit-Einstellungen (keine Nutzungsstatistik) |
-| `app.py` | Streamlit-App: Kernfragen, Reiter E1 bis E5, Bestätigung, Nicht bestätigt |
+| `app.py` | Streamlit-App: Kernfragen, Draufsicht, Reiter E1 bis E5, Bestätigung, Nicht bestätigt |
 | `dzo_algorithm.py` | Schnittstelle des Kerns (`simuliere`) |
 | `dzo_modell.py`, `dzo_takt_modell.py`, `dzo_takt.py` | Ring-Simulator, zweite Umsetzung auf dem Kern-Takt, Takt |
 | `dzo_zufall.py`, `dzo_rng.py` | Zufallsströme (SplitMix64), Zipf-Gewichte, Tabellen |
 | `dzo_zuordnung.py` | Regeln G, K, Z, P, L, Lr, Kl, Lz, Lagen, Lastmaß, untere Schranke |
 | `dzo_pruefer.py`, `dzo_kette.py` | Prüfer aus Zeitstempeln, exakte Markow-Kette |
+| `dzo_szene.py`, `dzo_draufsicht.html` | Draufsicht: Szene (JSON) aus dem Protokoll eines Laufs mit der Last der Zuordnung; selbstgenügende Seite mit Skript, die zwei Szenen abspielt |
 | `dzo_evaluation.py` | Statistik, Raster, Verdikte als reine Funktionen |
 | `dzo_messung.py` | Messfunktionen und Abschaltprüfung |
 | `dzo_daten.py`, `dzo_live.py` | gespeicherte Messungen für App und Tests; Live-Rechnungen der App |
@@ -159,8 +173,8 @@ Diese Erwartungen aus der Vormessung sind im Bau nicht eingetreten oder liegen o
 | `BAU_HYPOTHESEN.md`, `BAUSTAND.md` | Hypothesen mit Schwellen (vor der Messung festgeschrieben), Stand des Baus |
 | `data/` | vorgerechnete Messungen (Rohdateien und `urteile.json`) |
 | `tools/` | Messläufe, Auswertung (`dzo_urteile.py`), Protokolle |
-| `requirements.txt`, `requirements-dev.txt` | Laufzeit-Bibliotheken; Laufzeit plus pytest |
-| `tests/` | 310 Tests: Kern, Zuordnung, Modell, Abschaltprüfung, Handbeispiel, Orakel, Claims, Presets, Layout, Oberfläche |
+| `requirements.txt`, `requirements-dev.txt` | Laufzeit-Bibliotheken (Streamlit ab Version 1.64 wegen `st.iframe`); Laufzeit plus pytest |
+| `tests/` | 400 Tests: Kern, Zuordnung, Modell, Abschaltprüfung, Handbeispiel, Orakel, Claims, Presets, Layout, Oberfläche, Szene und Draufsicht |
 
 ## Lokal ausführen
 
@@ -179,7 +193,7 @@ pip install -r requirements-dev.txt
 pytest tests/ -v
 ```
 
-Die Suite hat 310 Tests.
+Die Suite hat 400 Tests.
 
 Gebaut mit Streamlit, Plotly, NumPy, SciPy und SimPy.
 

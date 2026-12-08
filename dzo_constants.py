@@ -23,6 +23,7 @@ OPTIONEN = {
     "r_regler": ("r", 24, (16, 24, 32)),
     "seeds_regler": ("n", 4, (2, 3, 4, 5, 6, 7, 8)),
     "regel_regler": ("regel", "K", ("G", "K", "Z", "P", "L")),
+    "regel_b_regler": ("regelb", "L", ("G", "K", "Z", "P", "L")),
     "zaehlgrenze_regler": ("z", "3", tuple(ZAEHLGRENZEN)),
     "regime_regler": ("regime", "N", ("N", "R")),
     "strom_regler": ("strom", "lastrang", ("lastrang", "rutschennummer")),
