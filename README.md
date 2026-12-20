@@ -12,7 +12,7 @@ Wenn Ziele ungleich oft vorkommen: Wie viel Durchsatz kostet eine schlechte Zuor
 
 ## Kern in drei Sätzen
 
-Im Modell entscheidet die größte Auslastung einer Rutsche (Anteil mal Räumzeit), nicht die Lage der Last auf den Rutschen (gemessen an der Zuordnung K), über den Durchsatz (Voraussetzung: Rutschen gleichmäßig am Ring verteilt, Überlast ρ_nom 1,2, s ≥ 0,6; der Test der Vorhersage ist teilweise zirkulär, weil die heißeste Rutsche dort gesättigt ist).
+Im Modell entscheidet die größte Auslastung einer Rutsche (Anteil mal Räumzeit), nicht die Lage der Last auf den Rutschen (gemessen an der Zuordnung K), über den Durchsatz (Voraussetzung: Rutschen gleichmäßig am Ring verteilt, Überlast ρ_nom 1,2, s ≥ 0,6, Räumzeitstrom je Lastrang; der Test der Vorhersage ist teilweise zirkulär, weil die heißeste Rutsche dort gesättigt ist).
 Die Zählgrenze „höchstens drei Ziele je Rutsche“ kostet bei s ≥ 0,6 (Median über je 4 Einstellungen) je nach Schiefe zwischen 5,4 % (s = 1,0) und 19,2 % (s = 0,6) des Durchsatzes gegen keine Grenze, erklärt aber den Abstand der klumpenden Zuordnung K nicht (K liegt im Median 43,0 % unter G und 48,2 % unter L, bezogen auf den Durchsatz von G bzw. L).
 Bei verschieden schnellen Rutschen verliert die lastblinde Regel „gleiche Last“ (L) gegen die räumzeit-bewusste Regel Lr: 28,0 % bzw. 50,9 % Durchsatz unter Lr, je nach Anordnung (im Median, bezogen auf Lr); Erwartungen, die in der Messung nicht eintrafen, stehen im Abschnitt „Nicht bestätigt“.
 
@@ -53,15 +53,15 @@ Der vollständige Ablauf je Tick steht in `KERN.md`; eine zweite, nur nach diese
 
 ## Gemessene Kernfragen (Hauptlauf)
 
-* **Last oder Lage?** Bei s ≥ 0,6 weichen 9 Lagen derselben Last (Regel K) in 12 Einstellungen im Durchsatz höchstens 0,12 % voneinander ab (32 Zufalls-Seeds, gepaarte Zufallsströme): Der Durchsatz hängt an der Last, nicht an ihrer Lage (für Rutschen, die gleichmäßig am Ring verteilt sind).
-* **Ringfahrzeit und Lage:** Ohne überlastete Rutsche schwankt die mittlere Ringfahrzeit über die 9 Lagen im Median um 41,7 % (Null bei s = 0: höchstens 1,7 %; nachweisbar in 12 von 12 Einstellungen): im Modell über die Fahrstrecke ab Stelle 0 (Rangkorrelation mit dem Fahrstreckenmaß mindestens 0,9 in 10 von 12 Einstellungen), eine Konvention des Modells.
+* **Last oder Lage?** Bei s ≥ 0,6 weichen 9 Lagen derselben Last (Regel K) in 12 Einstellungen im Durchsatz höchstens 0,12 % voneinander ab (32 Zufalls-Seeds, gepaarte Zufallsströme, Räumzeitstrom je Lastrang): Der Durchsatz hängt dann an der Last, nicht an ihrer Lage (für Rutschen, die gleichmäßig am Ring verteilt sind; hängt der Strom an der Rutschennummer, ist die Abweichung größer, siehe „Nicht bestätigt“).
+* **Ringfahrzeit und Lage:** Ohne überlastete Rutsche schwankt die mittlere Ringfahrzeit über die 9 Lagen im Median um 41,7 % (Null bei s = 0: höchstens 1,7 %; nachweisbar in 12 von 12 Einstellungen): im Modell vereinbar mit der Fahrstrecke ab Stelle 0 (Rangkorrelation mit dem Fahrstreckenmaß mindestens 0,9 in 10 von 12 Einstellungen); der Mechanismus „Stelle 0 wird zuerst bedient“ ist ungeprüft (N1f verfehlt), eine Konvention des Modells.
 * **Zählgrenze bei s = 0,6:** Bei s = 0,6 (Median über 4 Einstellungen, 8 Zufalls-Seeds) kostet die Grenze von 3 Zielen je Rutsche 19,2 % Durchsatz gegen keine Grenze; die Grenze von 4 kostet 0,0 %.
 * **Zählgrenze bei s = 0,8:** Bei s = 0,8 (Median über 4 Einstellungen, 8 Zufalls-Seeds) kostet die Grenze von 3 Zielen je Rutsche 10,3 % Durchsatz gegen keine Grenze; die Grenze von 4 kostet 0,0 %.
 * **Zählgrenze bei s = 1,0:** Bei s = 1,0 (Median über 4 Einstellungen, 8 Zufalls-Seeds) kostet die Grenze von 3 Zielen je Rutsche 5,4 % Durchsatz gegen keine Grenze; die Grenze von 4 kostet 0,0 %.
 * **K gegen G und L:** K liegt im Median 43,0 % unter G (Zählgrenze 3, bezogen auf G) und 48,2 % unter L (ohne Zählgrenze, bezogen auf L); gegen L ist der Abstand größer in 12 von 12 Einstellungen: Die Zählgrenze erklärt den Abstand von K nicht.
-* **Gemischte Räumzeiten:** Bei gemischten Räumzeiten liegt die lastblinde Regel L bei Gleichstand nach Rutschennummer im Median 28,0 % (Anordnung A) bzw. 50,9 % (Anordnung B) unter der r-bewussten Lr, bei zufälligem Gleichstand 35,8 % (je 16 Zellen, 8 Zufalls-Seeds).
-* **Lastmaß als Vorhersage:** Bei ρ_nom 1,2 (Überlast, heißeste Rutsche gesättigt) und s ≥ 0,6 liegt der gemessene Durchsatz im Median bei 0,98 × Vorhersage (59 von 60 Paaren im Band 0,85 bis 1,05).
-* **Lastmaß bei geringer Schiefe:** Nicht bestätigt: Bei s ≤ 0,2 liegt der gemessene Durchsatz in 13 von 40 Paaren unter dem 0,85-fachen der Vorhersage (erwartet: mindestens die Hälfte); Median 0,91 × Vorhersage. Bei niedriger Schiefe begrenzt die heißeste Rutsche den Durchsatz nicht allein.
+* **Gemischte Räumzeiten:** Bei gemischten Räumzeiten liegt die lastblinde Regel L bei Gleichstand nach Rutschennummer im Median 28,0 % (Anordnung A) bzw. 50,9 % (Anordnung B) unter der r-bewussten Lr, bei zufälligem Gleichstand 35,8 % (Anordnungen A und B je 8 Zellen, zufälliger Gleichstand 16 Zellen, 8 Zufalls-Seeds).
+* **Lastmaß als Vorhersage:** Bei ρ_nom 1,2 (Überlast, heißeste Rutsche gesättigt) und s ≥ 0,6 liegt der gemessene Durchsatz im Median bei 0,98 × Vorhersage (59 von 60 Paaren im Band 0,85 bis 1,05; die Paare sind keine unabhängigen Fälle).
+* **Lastmaß bei geringer Schiefe:** Nicht bestätigt: Bei s ≤ 0,2 liegt der gemessene Durchsatz in 13 von 40 Paaren unter dem 0,85-fachen der Vorhersage (erwartet: mindestens die Hälfte); Median 0,91 × Vorhersage. Bei niedriger Schiefe begrenzt die heißeste Rutsche den Durchsatz nicht allein; das Verhältnis hängt stark von q ab, und die Formel kennt q nicht.
 
 ## Zahl und Test: alle Hypothesen mit Hauptlauf und Bestätigung
 
@@ -72,7 +72,7 @@ Jede Zahl der Tabelle steht in `data/*.json` (Rohdateien, ausgewertet mit `tools
 |---|---|---|---|---|
 | Z1 | Zählgrenze 3 kostet Durchsatz gegen keine Grenze (Median über 12 Einstellungen, s ≥ 0,6) | Median 10,3 % (je s 0,6 / 0,8 / 1,0: 19,2 / 10,3 / 5,4 %) | Median 9,9 % (je s 0,6 / 0,8 / 1,0: 18,6 / 9,9 / 5,2 %) | erfüllt / erfüllt |
 | Z2 | Zählgrenze 4 kostet nichts (12 Einstellungen, s ≥ 0,6) | Median 0,0 %, 12 von 12 höchstens 3 % | Median 0,0 %, 12 von 12 höchstens 3 % | erfüllt / erfüllt |
-| Z3 | Durchsatz steigt mit der Grenze (3, 4, 6, ∞; 16 Einstellungen, s ≥ 0,4) | 16 von 16 monoton | 16 von 16 monoton | erfüllt / erfüllt |
+| Z3 | Durchsatz steigt mit der Grenze (3, 4, 6, ∞; 16 Einstellungen, s ≥ 0,4) | 16 von 16 monoton (Toleranz 1 %) | 16 von 16 monoton (Toleranz 1 %) | erfüllt / erfüllt |
 | Z4 | Grenze 4 gibt andere Zuordnung als 3 (24 Einstellungen) | 16 von 24 verschieden; s = 0: 4 von 4 bitgleich | 16 von 24 verschieden; s = 0: 4 von 4 bitgleich | knapp erfüllt / knapp erfüllt |
 | S | Stromtrennung: Ankünfte und Zielfolge gleich über alle Grenzen | 0 Abweichungen in 192 Konfigurationen | 0 Abweichungen in 192 Konfigurationen | erfüllt / erfüllt |
 | V1 | Lastmaß sagt den Durchsatz voraus (s ≥ 0,6, Paare aus Einstellung und Regel) | 59 von 60 Paaren im Band (Median 0,98) | 59 von 60 Paaren im Band (Median 1,00) | erfüllt / erfüllt |

@@ -65,7 +65,7 @@ def _fmt():
     return {
         "Z1": ("zaehlgrenze", lambda a: "Median %s %% (je s 0,6 / 0,8 / 1,0: %s / %s / %s %%)" % (_p(a["median_verlust_z3_pct"]), _p(a["je_s_pct"]["0.6"]), _p(a["je_s_pct"]["0.8"]), _p(a["je_s_pct"]["1.0"]))),
         "Z2": ("zaehlgrenze", lambda a: "Median %s %%, %d von %d höchstens 3 %%" % (_p(a["median_verlust_z4_pct"]), a["hoechstens_3pct"], a["von"])),
-        "Z3": ("zaehlgrenze", lambda a: "%d von %d monoton" % (a["monoton"], a["von"])),
+        "Z3": ("zaehlgrenze", lambda a: "%d von %d monoton (Toleranz 1 %%)" % (a["monoton"], a["von"])),
         "Z4": ("zaehlgrenze", lambda a: "%d von %d verschieden; s = 0: %d von %d bitgleich" % (a["z4_verschieden_von_z3"], a["von"], a["s0_alle_gleich_bitgleich"], a["s0_von"])),
         "S": ("zaehlgrenze", lambda a: "%d Abweichungen in %d Konfigurationen" % (a["abweichungen"], a["konfigurationen"])),
         "V1": ("regeln", lambda a: "%d von %d Paaren im Band (Median %s)" % (a["im_band"], a["von"], zahl(a["median"], 2))),

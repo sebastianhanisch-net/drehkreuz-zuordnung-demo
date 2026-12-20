@@ -144,7 +144,7 @@ def verdikt_lage_durchsatz(s, abw_pct, n_lagen, n_seeds, strom_an="lastrang", n_
     if strom_an != "lastrang":
         return "info", kopf + "Räumzeitstrom an der Rutschennummer: die Abweichung ist Zufallsrauschen der Ströme, kein Lage-Effekt; mit dem Strom am Lastrang ist sie kleiner)."
     if abw_pct <= SCHWELLE_LAGE_DURCHSATZ_PCT:
-        return "success", kopf + "gepaarte Zufallsströme): Der Durchsatz hängt an der Last, nicht an ihrer Lage (für Rutschen, die gleichmäßig am Ring verteilt sind)."
+        return "success", kopf + "gepaarte Zufallsströme, Räumzeitstrom je Lastrang): Der Durchsatz hängt dann an der Last, nicht an ihrer Lage (für Rutschen, die gleichmäßig am Ring verteilt sind; hängt der Strom an der Rutschennummer, ist die Abweichung größer, siehe „Nicht bestätigt“)."
     return "warning", kopf + "gepaarte Zufallsströme): mehr als %s %%, Lage-Effekt und Rauschen sind hier nicht getrennt." % zahl(SCHWELLE_LAGE_DURCHSATZ_PCT, 0)
 
 
@@ -159,7 +159,7 @@ def verdikt_lage_ring(s, spanne_pct, null_pct, regime, n_nachweisbar, n_einstell
         fahrt = "" if rang is None else " (Rangkorrelation mit dem Fahrstreckenmaß mindestens 0,9 in %s)" % zaehlung(rang[0], rang[1], einheit)
         if spanne_pct >= SCHWELLE_RING_SPANNE_PCT:
             return "success", ("Ohne überlastete Rutsche schwankt die mittlere Ringfahrzeit über die 9 Lagen %sum %s %% (Null bei s = 0: höchstens %s %%; nachweisbar in %s): im Modell "
-                               "über die Fahrstrecke ab Stelle 0%s, eine Konvention des Modells." % (med, zahl(spanne_pct), zahl(null_pct), zaehl, fahrt))
+                               "vereinbar mit der Fahrstrecke ab Stelle 0%s; der Mechanismus „Stelle 0 wird zuerst bedient“ ist ungeprüft (N1f verfehlt), eine Konvention des Modells." % (med, zahl(spanne_pct), zahl(null_pct), zaehl, fahrt))
         return "info", "Ohne überlastete Rutsche beträgt die Spanne der mittleren Ringfahrzeit %snur %s %% (Null bei s = 0: höchstens %s %%; nachweisbar in %s)." % (med, zahl(spanne_pct), zahl(null_pct), zaehl)
     return "info", ("Bei Überlast der heißesten Rutsche (ρ_nom 0,5) beträgt die Spanne der mittleren Ringfahrzeit %s%s %% (Null bei s = 0: höchstens %s %%); nachweisbar in %s: "
                     "der Effekt ist in diesem Betrieb klein und nicht durchgängig nachweisbar." % (med, zahl(spanne_pct), zahl(null_pct), zaehl))
@@ -188,14 +188,14 @@ def verdikt_k_abstand(k_g_pct, k_l_pct, n_einstellungen, n_groesser):
 def verdikt_gemischt(a_pct, b_pct, lz_pct, n_zellen, n_seeds):
     """Lastblinde Regel L unter der r-bewussten Lr, getrennt nach Anordnung (feste Gleichstandsregel nach Rutschennummer) und mit zufälligem Gleichstand."""
     wer = "im Median " if n_zellen != 1 else ""
-    ort = "je %d Zellen" % n_zellen if n_zellen != 1 else "diese Einstellung"
+    ort = "Anordnungen A und B je %d Zellen, zufälliger Gleichstand %d Zellen" % (n_zellen // 2, n_zellen) if n_zellen != 1 else "diese Einstellung"
     return "info", ("Bei gemischten Räumzeiten liegt die lastblinde Regel L bei Gleichstand nach Rutschennummer %s%s %% (Anordnung A) bzw. %s %% (Anordnung B) unter der "
                     "r-bewussten Lr, bei zufälligem Gleichstand %s %% (%s, %d Zufalls-Seeds)." % (wer, zahl(a_pct), zahl(b_pct), zahl(lz_pct), ort, n_seeds))
 
 
 def verdikt_vorhersage(median_verhaeltnis, n_band, n_paare, s_bereich="s ≥ 0,6"):
     """Lastmaß als Vorhersage des Durchsatzes: Anteil der Paare (Einstellung, Regel) im Band BAND_VORHERSAGE, Schwelle SCHWELLE_VORHERSAGE_ANTEIL inklusive."""
-    kopf = "Bei ρ_nom 1,2 (Überlast, heißeste Rutsche gesättigt) und %s liegt der gemessene Durchsatz im Median bei %s × Vorhersage (%s im Band %s bis %s)" % (
+    kopf = "Bei ρ_nom 1,2 (Überlast, heißeste Rutsche gesättigt) und %s liegt der gemessene Durchsatz im Median bei %s × Vorhersage (%s im Band %s bis %s; die Paare sind keine unabhängigen Fälle)" % (
         s_bereich, zahl(median_verhaeltnis, 2), zaehlung(n_band, n_paare, "Paaren"), zahl(BAND_VORHERSAGE[0], 2), zahl(BAND_VORHERSAGE[1], 2))
     if n_paare > 0 and n_band / n_paare >= SCHWELLE_VORHERSAGE_ANTEIL:
         return "success", kopf + "."
@@ -205,7 +205,7 @@ def verdikt_vorhersage(median_verhaeltnis, n_band, n_paare, s_bereich="s ≥ 0,6
 def verdikt_vorhersage_flach(median_verhaeltnis, n_unter, n_paare):
     """Negativbefund V3: bei s ≤ 0,2 war erwartet, dass die Formel in mindestens der Hälfte der Paare mehr als 15 % zu hoch liegt (Verhältnis unter 0,85); das trat nicht ein."""
     return "warning", ("Nicht bestätigt: Bei s ≤ 0,2 liegt der gemessene Durchsatz in %s unter dem 0,85-fachen der Vorhersage (erwartet: mindestens die Hälfte); Median %s × Vorhersage. "
-                       "Bei niedriger Schiefe begrenzt die heißeste Rutsche den Durchsatz nicht allein." % (zaehlung(n_unter, n_paare, "Paaren"), zahl(median_verhaeltnis, 2)))
+                       "Bei niedriger Schiefe begrenzt die heißeste Rutsche den Durchsatz nicht allein; das Verhältnis hängt stark von q ab, und die Formel kennt q nicht." % (zaehlung(n_unter, n_paare, "Paaren"), zahl(median_verhaeltnis, 2)))
 
 
 def verdikt_exakt(x_g, x_k, q):
