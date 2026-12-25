@@ -43,11 +43,11 @@ Der vollständige Ablauf je Tick steht in `KERN.md`; eine zweite, nur nach diese
 * **Ring:** 60 Plätze, ein Ringschritt je Tick; 12 Rutschen auf den Plätzen 5c + 2; 4 Eingabestellen auf den Plätzen 0, 15, 30 und 45 mit mindestens 4 Ticks zwischen zwei Eingaben derselben Stelle; die Stellen werden je Tick in der Reihenfolge 0 bis 3 bedient (Konvention des Modells).
 * **Ziele:** 36 Ziele mit Zipf-Gewicht 1/(d+1)^s; jedes Ziel gehört zu genau einer Rutsche; Rutschen und Ziele sind unteilbar.
 * **Rutschen:** Kapazität q von 1 bis 4, ein Räumer je Rutsche, Räumzeit geometrisch verteilt oder konstant mit Mittel r; ist die Rutsche voll, fährt das Paket eine Runde weiter (Verpasser).
-* **Zufluss:** Poisson-Ankünfte je Tick; für den Durchsatz ρ_nom 1,2 (Überlast, der Durchsatz ist dann die Kapazität unter der Zuordnung); Lauflänge 16000 Ticks, davon 4000 Ticks Einschwingzeit.
+* **Zufluss:** Poisson-Ankünfte je Tick; für den Durchsatz ρ_nom 1,2, also Ankunftsrate 1,2 · 12 / mittlere Räumzeit (beim Paar (12, 36) ist das mit 0,60 Paketen je Tick weniger als die 0,67, die alle Rutschen zusammen räumen könnten; der gemessene Durchsatz liegt auch dort in allen vorgerechneten Läufen unter der Ankunftsrate, unter 0,59; in der Live-Rechnung kann er sie erreichen, etwa mit Lr bei s = 0,6, konstanter Räumzeit und q = 4); Lauflänge 16000 Ticks, davon 4000 Ticks Einschwingzeit.
 * **Räumzeiten:** Mittel r = 16, 24 oder 32 Ticks (E1, E2, E4). In E3 räumt die Hälfte der Rutschen schnell, die andere langsam, Paare (schnell, langsam) = (16, 32) oder (12, 36) Ticks, Mittel 24; **Anordnung A:** gerade Rutschen schnell, **Anordnung B:** Rutschen 0 bis 5 langsam.
 * **Lastmaß und Vorhersage (E4):** Lastmaß u_max = größter Anteil einer Rutsche mal ihre Räumzeit; Vorhersage X_vor = min(λ, C / r, 1 / (m_max · r)) (Ankünfte λ je Tick, Rutschenkapazität bei C = 12 Rutschen, Auslastungsgrenze der heißesten Rutsche mit dem größten Rutschenanteil m_max); ein Verhältnis X / X_vor von 0,85 bis 1,05 gilt als im Band. Abstände: „A liegt x % unter B“ heißt x = (X_B − X_A) / X_B, bezogen auf die bessere Regel B.
 * **Regeln:** G = LPT (schwerste Ziele zuerst, jedes auf die Rutsche mit der kleinsten Last) mit höchstens 3 Zielen je Rutsche; L = LPT ohne Grenze; K = die schwersten Ziele zusammen; P = Last wie K, Rutschen am Ring verteilt; Z = Zufallsbelegung; Lr = LPT mit Räumzeiten; Kl = schwerste Ziele auf die langsamsten Rutschen; Lz = L mit zufälligem Gleichstand.
-  Die Verwandtschaft zur LPT-Regel der Maschinenbelegung ist Lehrbuchstoff (Stufe G).
+  LPT (Longest Processing Time) ist die Regel der Maschinenbelegung, nach der eine freie Maschine stets den längsten noch offenen Auftrag beginnt (Graham 1969); hier sind die Ziele die Aufträge und die Rutschen die Maschinen.
 * **Gepaarte Vergleiche:** Ankünfte, Ziele und Räumzeitströme sind in allen verglichenen Läufen dieselben (Zufalls-Seed, Zweck und Nummer bestimmen den Strom, nicht die Zuordnung); Zählungen zählen Einstellungen, Zellen oder Paare, nie Läufe.
 * **Zufalls-Seeds:** Hauptlauf 12200 bis 12207, Bestätigung 12210 bis 12217, Ringfahrzeit 12200 bis 12223 und 12224 bis 12247, Lage-Nachprobe 12200 bis 12231.
 
@@ -134,10 +134,9 @@ Diese Erwartungen aus der Vormessung sind im Bau nicht eingetreten oder liegen o
 * Eine exakte Kette für q = 2 bei drei Rutschen und für mehr als 3 Rutschen oder Ringe länger als 6; eine Vorhersage für gemischte Räumzeiten (u_max mit r-Liste) gegen den gemessenen Durchsatz.
 * Reale Anlagen und Branchendaten; ein Beweis (die exakten Fälle sind klein).
 
-## Quellenstufen
+## Quellen
 
-* Fedtke und Boysen 2017 sowie Boysen u. a. 2019 (Zuordnungsprobleme an Sortieranlagen): Stufe K, nur Katalogseiten, nichts am Original gelesen; aus ihnen stammt keine Zahl der Demo.
-* LPT-Regel der Maschinenbelegung: Stufe G, Lehrbuchstoff ohne Quellenangabe, nicht belegt.
+* R. L. Graham (1969): *Bounds on multiprocessing timing anomalies.* SIAM Journal on Applied Mathematics 17(2), 416–429 (Regel „längster Auftrag zuerst“, Abschnitt 5).
 * Alle Zahlen des Modells: eigene Messung mit diesem Modell, Zählweise je Aussage genannt; kein Wert stammt aus Branchendaten.
 
 ## Verifikation
@@ -164,7 +163,7 @@ Diese Erwartungen aus der Vormessung sind im Bau nicht eingetreten oder liegen o
 | `dzo_zuordnung.py` | Regeln G, K, Z, P, L, Lr, Kl, Lz, Lagen, Lastmaß, untere Schranke |
 | `dzo_pruefer.py`, `dzo_kette.py` | Prüfer aus Zeitstempeln, exakte Markow-Kette |
 | `dzo_szene.py`, `dzo_draufsicht.html` | Draufsicht: Szene (JSON) aus dem Protokoll eines Laufs mit der Last der Zuordnung; selbstgenügende Seite mit Skript, die zwei Szenen abspielt |
-| `dzo_evaluation.py` | Statistik, Raster, Verdikte als reine Funktionen |
+| `dzo_evaluation.py`, `dzo_ring_hinweis.py` | Statistik, Raster, Verdikte als reine Funktionen |
 | `dzo_messung.py` | Messfunktionen und Abschaltprüfung |
 | `dzo_daten.py`, `dzo_live.py` | gespeicherte Messungen für App und Tests; Live-Rechnungen der App |
 | `dzo_constants.py`, `dzo_presets.py`, `dzo_layout.py`, `dzo_visualization.py` | Regler, Presets, Permalink, Kopf, Plotly-Abbildungen |
@@ -174,7 +173,7 @@ Diese Erwartungen aus der Vormessung sind im Bau nicht eingetreten oder liegen o
 | `data/` | vorgerechnete Messungen (Rohdateien und `urteile.json`) |
 | `tools/` | Messläufe, Auswertung (`dzo_urteile.py`), Protokolle |
 | `requirements.txt`, `requirements-dev.txt` | Laufzeit-Bibliotheken (Streamlit ab Version 1.64 wegen `st.iframe`); Laufzeit plus pytest |
-| `tests/` | 400 Tests: Kern, Zuordnung, Modell, Abschaltprüfung, Handbeispiel, Orakel, Claims, Presets, Layout, Oberfläche, Szene und Draufsicht |
+| `tests/` | 404 Tests: Kern, Zuordnung, Modell, Abschaltprüfung, Handbeispiel, Orakel, Claims, Presets, Layout, Oberfläche, Szene und Draufsicht |
 
 ## Lokal ausführen
 
@@ -193,7 +192,7 @@ pip install -r requirements-dev.txt
 pytest tests/ -v
 ```
 
-Die Suite hat 400 Tests.
+Die Suite hat 404 Tests.
 
 Gebaut mit Streamlit, Plotly, NumPy, SciPy und SimPy.
 

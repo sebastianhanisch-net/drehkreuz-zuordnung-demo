@@ -7,9 +7,15 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 import dzo_constants as C
 import dzo_daten as D
+import dzo_live as L
+import dzo_ring_hinweis as RH
 from dzo_evaluation import zahl
+from dzo_zufall import gewichte
+from dzo_zuordnung import anteile, zuordnung
 
 DEMO = Path(__file__).resolve().parent.parent
 README = (DEMO / "README.md").read_text(encoding="utf-8")
@@ -119,9 +125,10 @@ STRUKTUR = {
     "0": "Stelle 0, 0 Abweichungen", "1": "q, Stelle", "2": "q, Platz 5c + 2", "3": "Stellen 0 bis 3, Zählgrenze 3", "4": "q, Mindestabstand, Zählgrenze 4", "5": "Platz 5c + 2",
     "6": "Zählgrenze 6, Ring der Länge 6", "9": "neun Lagen", "12": "Rutschen", "15": "Eingabestelle", "30": "Eingabestelle", "36": "Ziele", "45": "Eingabestelle", "60": "Plätze",
     "24": "Einstellungen, Seeds, Vergleiche", "48": "Vergleiche", "69": "Prüfungen des Handbeispiels", "160": "Vergleiche zu Z", "240": "Konfigurationen", "480": "Vergleiche",
-    "640": "Vergleiche zu G, K, L, P", "4000": "Einschwingzeit", "16000": "Lauflänge", "1,2": "ρ_nom", "2017": "Literaturstand", "2019": "Literaturstand",
+    "640": "Vergleiche zu G, K, L, P", "4000": "Einschwingzeit", "16000": "Lauflänge", "1,2": "ρ_nom", "1969": "Graham, Jahr", "17": "Graham, Band", "416": "Graham, erste Seite", "429": "Graham, letzte Seite",
     "12200": "Zufalls-Seed", "12207": "Zufalls-Seed", "12210": "Zufalls-Seed", "12217": "Zufalls-Seed", "12223": "Zufalls-Seed", "12224": "Zufalls-Seed", "12231": "Zufalls-Seed", "12247": "Zufalls-Seed",
     "5,4": "Zählgrenze 3 bei s = 1,0", "19,2": "Zählgrenze 3 bei s = 0,6", "43,0": "K unter G", "48,2": "K unter L", "28,0": "L unter Lr (A)", "50,9": "L unter Lr (B)", "0,6": "s", "1,0": "s",
+    "0,60": "Ankunftsrate beim Paar (12, 36): 1,2 · 12 / 24", "0,67": "Summe der Räumraten 6/12 + 6/36", "0,59": "Schranke über den Durchsatz beim Paar (12, 36), eigener Test unten",
     "400": "Zufalls-Seeds je Fall der Kette", "300": "Ticks des Ausschnitts der Draufsicht (dzo_szene.SZENE_DAUER, geprüft in test_szene)",
 }
 ZAHL = re.compile(r"(?<![\w,./])\d+(?:,\d+)?(?![\w/])")
@@ -163,3 +170,43 @@ def test_digitaler_zwilling_nur_als_verneinung_und_keine_neuheitsaussage():
         for m in re.finditer(r"digitale[rn]? Zwilling", t):
             assert t[max(0, m.start() - 5):m.start()] == "kein ", name
         assert not re.search(r"\b(erstmals|erstmalig|neuartig|als erste[rs]?|noch nie|einzigartig|bahnbrechend)\b", t, flags=re.I), name
+
+
+def test_beim_paar_12_36_liegt_der_zufluss_unter_der_summe_der_raeumraten_und_der_durchsatz_unter_dem_zufluss():
+    zufluss = C.RHO_NOM * 12 / 24                                              # 0,60 Pakete je Tick
+    assert zufluss == pytest.approx(0.6) and 6 / 12 + 6 / 36 == pytest.approx(2 / 3) and zufluss < 6 / 12 + 6 / 36
+    assert zufluss > 6 / 16 + 6 / 32                                           # beim Paar (16, 32) kommt mehr an, als geräumt werden kann
+    for name in ("raster_gemischt_haupt", "raster_gemischt_best"):
+        zellen = json.loads((DEMO / "data" / (name + ".json")).read_text(encoding="utf-8"))["zellen"]
+        werte = [x for z in zellen if z["paar"] == [12, 36] for v in z["X"].values() for x in v]
+        assert werte and max(werte) < 0.59 < zufluss
+    assert "0,60 gegen 0,67 Pakete je Tick" in APP and "unter 0,59" in APP and "unter 0,59" in README
+
+
+def test_in_der_live_rechnung_kann_lr_beim_paar_12_36_die_ankunftsrate_erreichen():
+    """App und README: s = 0,6, konstante Räumzeit, q = 4, voreingestellte 4 Zufalls-Seeds; der Durchsatz ist dann durch den Zufluss begrenzt."""
+    e = L.gemischt_live(0.6, (12, 36), 4, "det", 4)
+    assert e["A"]["X"]["Lr"] == pytest.approx(C.RHO_NOM * 12 / 24, abs=0.01)
+    assert "die Ankunftsrate erreichen" in APP and "in der Live-Rechnung kann er sie erreichen" in README
+
+
+def test_ab_welcher_zipf_schiefe_die_heisseste_rutsche_im_regime_r_ueberlastet_ist():
+    ab = {}
+    for regel in ("G", "K", "Z", "P", "L"):
+        heiss = [s for s in C.S_WERTE if max(anteile(zuordnung(regel, gewichte(s), C.LIVE_SEEDS[0], 12), gewichte(s), 12)) > 1 / 6]
+        assert heiss == [s for s in C.S_WERTE if s >= heiss[0]]
+        ab[regel] = heiss[0]
+    assert ab == {"G": 0.8, "K": 0.4, "Z": 0.6, "P": 0.4, "L": 0.8}
+    assert "bei den Zuordnungen K und P ab s = 0,4, bei Z ab 0,6, bei G und L ab 0,8" in APP
+
+
+def _ring_ergebnis(lam, m_max):
+    return {"lam": lam, "m_max": m_max, "spanne_ring_pct": 3.1, "ring_nachweisbar": False}
+
+
+def test_ringfahrzeit_regime_r_nennt_ueberlast_nur_bei_ueberlasteter_rutsche():
+    r = 16
+    art, text = RH.verdikt_ring_live(0.6, _ring_ergebnis(0.5 * 12 / r, 0.116), "R", r, 1.7)      # Auslastung 70 %
+    assert art == "info" and "nicht überlastet" in text and "Bei Überlast" not in text and "70 %" in text and "3,1 %" in text
+    art, text = RH.verdikt_ring_live(0.6, _ring_ergebnis(0.5 * 12 / r, 0.254), "R", r, 1.7)      # Auslastung 152 %
+    assert art == "info" and "Bei Überlast der heißesten Rutsche" in text

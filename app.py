@@ -12,6 +12,7 @@ import dzo_constants as C
 import dzo_daten as D
 import dzo_evaluation as ev
 import dzo_live as L
+import dzo_ring_hinweis as RH
 import dzo_szene as SZ
 from dzo_evaluation import zahl
 from dzo_layout import dunkles_design, kopf_css
@@ -109,8 +110,7 @@ und der Expander **📐 Mathematische Formulierung**.
 )
 st.warning(
     "**Ausgedachtes Modell, keine Branchendaten, Parameter selbst gesetzt, nicht an eine reale Anlage angebunden.** Alle Zahlen sind Ergebnisse dieses Modells bei den genannten Einstellungen (Überlast ρ_nom 1,2, 36 Ziele, 12 Rutschen, "
-    "Ring mit 60 Plätzen); sie sagen nichts über reale Anlagen. Quellenstufen: die Literaturhinweise zu Zuordnungsproblemen (Fedtke und Boysen 2017; Boysen u. a. 2019) stützen sich nur auf Katalogseiten, "
-    "nichts davon ist am Original gelesen; die LPT-Regel der Maschinenbelegung ist Lehrbuchstoff ohne Quellenangabe."
+    "Ring mit 60 Plätzen); sie sagen nichts über reale Anlagen. Die Regel L ist die LPT-Regel der Maschinenbelegung (Graham 1969), auf Ziele und Rutschen übertragen."
 )
 st.caption("🔗 Die Adresszeile oben spiegelt Ihre aktuelle Konfiguration wider – einfach kopieren, um ein Szenario zu teilen.")
 
@@ -137,7 +137,7 @@ with st.sidebar:
                            help="Die Draufsicht zeigt zwei Ringe mit denselben Ankünften, Zielen und Räumzeitströmen: Ring A mit der Zuordnungsregel oben, Ring B mit dieser Regel. Zipf-Schiefe, Kapazität und Räumzeit gelten für beide.")
     st.header("📍 Lage der Last (E1)")
     regime = st.radio("Betrieb für die Ringfahrzeit", options=list(C.REGIME_NAMEN), key="regime_regler", format_func=C.REGIME_NAMEN.get,
-                      help="Regime N: Zufluss so, dass die heißeste Rutsche zu 50 % ausgelastet ist. Regime R: ρ_nom 0,5, bei s ≥ 0,6 ist die heißeste Rutsche dann überlastet.")
+                      help="Regime N: Zufluss so, dass die heißeste Rutsche zu 50 % ausgelastet ist. Regime R: ρ_nom 0,5. Überlastet ist die heißeste Rutsche dann, wenn sie mehr als ein Sechstel der Pakete bekommt: bei den Zuordnungen K und P ab s = 0,4, bei Z ab 0,6, bei G und L ab 0,8.")
     strom_an = st.radio("Räumzeitstrom hängt", options=list(C.STROM_NAMEN), key="strom_regler", format_func=C.STROM_NAMEN.get,
                         help="Am Lastrang behält die Last ihre Folge von Räumzeiten, wenn sie auf eine andere Rutsche wandert. An der Nummer bekommt sie eine andere Folge: Rauschen.")
     st.header("⏱️ Gemischte Räumzeiten (E3)")
@@ -160,11 +160,11 @@ with st.expander("📋 Annahmen des Modells (alle Zahlen gelten nur dafür)", ex
   Die Stellen werden je Tick in der Reihenfolge 0 bis 3 bedient (Konvention des Modells).
 * **Ziele:** 36 Ziele mit Zipf-Gewicht 1/(d+1)^s; jedes Ziel gehört zu genau einer Rutsche (die **Zuordnung**); Rutschen und Ziele sind unteilbar.
 * **Rutschen:** Kapazität q, ein Räumer je Rutsche, Räumzeit geometrisch verteilt oder konstant mit Mittel r; ist die Rutsche voll, fährt das Paket eine Runde weiter (**Verpasser**).
-* **Zufluss:** Poisson-Ankünfte je Tick. Für den Durchsatz gilt **ρ_nom = 1,2** (Überlast): Der gemessene Durchsatz ist dann die Kapazität unter der Zuordnung. Messfenster Tick 4000 bis 16000 (Einschwingzeit 4000 Ticks abgetrennt).
+* **Zufluss:** Poisson-Ankünfte je Tick. Für den Durchsatz gilt **ρ_nom = 1,2**: Ankunftsrate λ = 1,2 · 12 / r̄ mit der mittleren Räumzeit r̄ („Überlast“ ist auf diese mittlere Räumzeit bezogen). Bei gleichen Räumzeiten und beim Paar (16, 32) kommt so mehr an, als alle Rutschen zusammen räumen können, beim Paar (12, 36) weniger (0,60 gegen 0,67 Pakete je Tick). Auch dort liegt der gemessene Durchsatz in allen vorgerechneten Läufen unter der Ankunftsrate (unter 0,59); er ist dann die Kapazität unter der Zuordnung. In der Live-Rechnung (E3) kann er beim Paar (12, 36) dagegen die Ankunftsrate erreichen (etwa Regel Lr bei s = 0,6, konstanter Räumzeit und q = 4); dann begrenzt der Zufluss, nicht die Zuordnung. Messfenster Tick 4000 bis 16000 (Einschwingzeit 4000 Ticks abgetrennt).
 * **Gepaarte Vergleiche:** Ankünfte, Ziele und Räumzeitströme sind in allen verglichenen Läufen dieselben; Zählungen zählen **Einstellungen**, Zellen oder Paare, nie Läufe.
 * **Regeln:** G = LPT (schwerste Ziele zuerst, jedes auf die Rutsche mit der kleinsten Last) mit höchstens 3 Zielen je Rutsche; L = LPT ohne Grenze; K = die schwersten Ziele zusammen auf eine Rutsche;
   P = Last wie K, aber die Rutschen am Ring verteilt; Z = zufällige Aufteilung; Lr = LPT mit Räumzeiten (E3); Kl = schwerste Ziele auf die langsamsten Rutschen (Gegenpol, E3); Lz = L mit zufälligem Gleichstand (E3).
-  Die Verwandtschaft zur LPT-Regel der Maschinenbelegung ist Lehrbuchstoff (Stufe G, nicht belegt).
+  LPT (Longest Processing Time) ist die Regel der Maschinenbelegung, nach der eine freie Maschine stets den längsten noch offenen Auftrag beginnt (Graham 1969, SIAM J. Appl. Math. 17(2)); hier sind die Ziele die Aufträge und die Rutschen die Maschinen.
 """
     )
 
@@ -215,7 +215,7 @@ with tab1:
     nd, ng, ne = D.z("ring_N_haupt", "N1d"), D.z("ring_N_haupt", "N1g"), D.z("ring_N_haupt", "N1e")
     st.markdown("**Mittlere Ringfahrzeit, ohne überlastete Rutsche** (Regime N, 24 Zufalls-Seeds, 12 Einstellungen):")
     zeige(ev.verdikt_lage_ring("s ≥ 0,6", nd["median_spanne_pct"], ne["groesste_pct"], "N", nd["nachweisbar"], nd["von"], rang=(ng["spearman_ge_09"], ng["von"]), im_median=True))
-    st.markdown("**Bei Überlast** der heißesten Rutsche (Regime R, ρ_nom 0,5; je 6 Einstellungen mit s ≥ 0,6):")
+    st.markdown("**Bei Überlast** der heißesten Rutsche (Regime R, ρ_nom 0,5, Zuordnung K; je 6 Einstellungen mit s ≥ 0,6):")
     nul_r = D.z("ring_R_haupt", "zusatz_spanne_s0_median_pct")["groesste_pct"]
     for titel_r, nr_r in (("Konstante Räumzeit", "N1b"), ("Geometrische Räumzeit", "N1c")):
         a_r = D.z("ring_R_haupt", nr_r)
@@ -235,7 +235,7 @@ with tab1:
         zeige(ev.verdikt_lage_durchsatz(s, e["abweichung_pct"], e["lagen"], e["n_seeds"], strom_an, regel=regel))
         null = D.z("ring_%s_haupt" % regime, "N1e")["groesste_pct"] if regime == "N" else nul_r
         rang = None if e["rang"] != e["rang"] else (1 if e["rang"] >= 0.9 else 0, 1)
-        zeige(ev.verdikt_lage_ring(s, e["spanne_ring_pct"], null, regime, 1 if e["ring_nachweisbar"] else 0, 1, rang=rang, einheit="Einstellung"))
+        zeige(RH.verdikt_ring_live(s, e, regime, r, null, rang=rang))
         st.caption("Fahrstreckenmaß ab Stelle 0 je Lage: %s Ticks (Rangkorrelation mit der Ringfahrzeit: %s)." % (
             " / ".join(zahl(v, 0) for v in e["fahrstrecke"]), "nicht definiert" if e["rang"] != e["rang"] else zahl(e["rang"], 2)))
 

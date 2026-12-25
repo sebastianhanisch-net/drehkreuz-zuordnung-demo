@@ -7,7 +7,7 @@ S_WERTE = (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)
 SEEDS_HAUPT = tuple(range(12200, 12208))          # Hauptlauf der Vorrechnung
 SEEDS_BESTAETIGUNG = tuple(range(12210, 12218))   # Bestätigung auf anderen Zufalls-Seeds
 LIVE_SEEDS = SEEDS_HAUPT                          # Live: die ersten n davon
-RHO_NOM = 1.2                                     # Überlast: der Durchsatz ist dann die Kapazität unter der Zuordnung
+RHO_NOM = 1.2                                     # „Überlast“ bezogen auf die mittlere Räumzeit: λ = RHO_NOM · 12 / r̄
 RUTSCHEN, ZIELE, RINGGROESSE = 12, 36, 60
 
 # Zählgrenzen: Auswahlwert -> Zahl (None: keine Grenze)
@@ -35,7 +35,7 @@ OPTIONEN = {
 
 ART_NAMEN = {"geo": "geometrisch verteilt", "det": "konstant"}
 ZAEHLGRENZE_NAMEN = {"3": "3 Ziele je Rutsche", "4": "4 Ziele je Rutsche", "6": "6 Ziele je Rutsche", "inf": "keine Grenze (∞)"}
-REGIME_NAMEN = {"N": "heißeste Rutsche zu 50 % ausgelastet (Regime N)", "R": "ρ_nom 0,5 (heißeste Rutsche überlastet, Regime R)"}
+REGIME_NAMEN = {"N": "heißeste Rutsche zu 50 % ausgelastet (Regime N)", "R": "ρ_nom 0,5 (Regime R)"}
 STROM_NAMEN = {"lastrang": "am Lastrang (gepaart)", "rutschennummer": "an der Rutschennummer (Falle)"}
 REGEL_NAMEN = {
     "G": "G: gleichmäßig verteilen (LPT mit Zählgrenze 3)",
