@@ -108,6 +108,17 @@ Weiter unten: die **Kernfragen** mit gemessenen Verdikten, die **Draufsicht** zw
 und der Expander **📐 Mathematische Formulierung**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/welche-rutsche-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Ringsorter trägt Pakete im Kreis an Rutschen vorbei, und jede Rutsche sammelt die Pakete bestimmter Ziele. Manche Ziele bekommen viel mehr Pakete als andere. Kommen mehr Pakete, als die Anlage schafft, bremst vor allem die Rutsche mit der meisten Arbeit alles. Gleich viele Ziele je Rutsche heißen deshalb nicht gleich viel Arbeit. Räumt eine Rutsche langsamer, sollte sie weniger Pakete bekommen. Wo die am stärksten belastete Rutsche am Ring sitzt, war im Modell für die Menge fast gleichgültig, solange die Rutschen gleichmäßig verteilt sind. Alle Zahlen stammen aus einem ausgedachten Modell, nicht aus einer echten Anlage.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/welche-rutsche-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.warning(
     "**Ausgedachtes Modell, keine Branchendaten, Parameter selbst gesetzt, nicht an eine reale Anlage angebunden.** Alle Zahlen sind Ergebnisse dieses Modells bei den genannten Einstellungen (Überlast ρ_nom 1,2, 36 Ziele, 12 Rutschen, "
     "Ring mit 60 Plätzen); sie sagen nichts über reale Anlagen. Die Regel L ist die LPT-Regel der Maschinenbelegung (Graham 1969), auf Ziele und Rutschen übertragen."
@@ -401,6 +412,26 @@ st.markdown(
 
 # ---------------------------------------------------------------- Formeln
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/welche-rutsche-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind die Zuordnung der Ziele zu den Rutschen und die mittleren Räumzeiten; gesucht ist, wie viele Pakete der Ring je Tick höchstens schaffen kann. Die Formeln unten sind eine Skizze dafür, kein vollständiges Modell des Ringsorters.
+
+| Symbol | Bedeutung |
+|---|---|
+| $C$, $c$ | Zahl der Rutschen, eine Rutsche |
+| $m_c$, $m_{\max}$ | Anteil der Pakete, die zu Rutsche $c$ gehören; der größte dieser Anteile |
+| $r_c$, $r$ | mittlere Räumzeit der Rutsche $c$ in Ticks; bei gleichen Räumzeiten $r$ |
+| $\lambda$ | Ankunftsrate in Paketen je Tick |
+| $w_{\max}$ | Anteil des häufigsten Ziels |
+| $u_{\max}$ | Lastmaß: größtes Produkt aus Anteil und Räumzeit einer Rutsche, in Ticks je Paket |
+| $X_{\mathrm{vor}}$ | vorhergesagte Obergrenze des Durchsatzes |
+| $u^{*}$ | Wert, unter den die größte Auslastung bei keiner Zuordnung fallen kann |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/welche-rutsche-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         "**Lesehilfe.** Gegeben sind die Zuordnung der 36 Ziele zu den 12 Rutschen und die mittleren Räumzeiten; gesucht ist der Durchsatz im Messfenster. Die drei Formeln unten sind das, womit die App "
         "ohne Simulation rechnet; sie sind **kein vollständiges Modell** des Ringsorters (das steht als Ablauf je Tick in `KERN.md`)."
